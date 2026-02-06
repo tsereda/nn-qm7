@@ -5,7 +5,6 @@ import os,pickle,sys,numpy,nn,copy,scipy,scipy.io
 # --------------------------------------------
 seed  = 3453
 split = int(sys.argv[1]) # test split
-
 mb    = 25     # size of the minibatch
 hist  = 0.1    # fraction of the history to be remembered
 
@@ -19,7 +18,7 @@ dataset = scipy.io.loadmat('qm7.mat')
 # --------------------------------------------
 # Extract training data
 # --------------------------------------------
-P = dataset['P'][list(range(0, split)) + list(range(split + 1, 5))].flatten()
+P = dataset['P'][list(range(0,split))+list(range(split+1,5))].flatten()
 X = dataset['X'][P]
 T = dataset['T'][0,P]
 
@@ -35,18 +34,14 @@ nnavg = copy.deepcopy(nnsgd)
 # Train the neural network
 # --------------------------------------------
 for i in range(1,1000001):
-
-	if i > 0:     lr = 0.001  # learning rate
-	if i > 500:   lr = 0.0025
-	if i > 2500:  lr = 0.005
-	if i > 12500: lr = 0.01
-
-	r = numpy.random.randint(0,len(X),[mb])
-	Y = nnsgd.forward(X[r])
-	nnsgd.backward(Y-T[r])
-	nnsgd.update(lr)
-	nnavg.average(nnsgd,(1/hist)/((1/hist)+i))
-	nnavg.nbiter = i
-
-	if i % 100 == 0: pickle.dump(nnavg,open('nn-%d.pkl'%split,'w'),pickle.HIGHEST_PROTOCOL)
-
+    if i > 0:     lr = 0.001  # learning rate
+    if i > 500:   lr = 0.0025
+    if i > 2500:  lr = 0.005
+    if i > 12500: lr = 0.01
+    r = numpy.random.randint(0,len(X),[mb])
+    Y = nnsgd.forward(X[r])
+    nnsgd.backward(Y-T[r])
+    nnsgd.update(lr)
+    nnavg.average(nnsgd,(1/hist)/((1/hist)+i))
+    nnavg.nbiter = i
+    if i % 100 == 0: pickle.dump(nnavg,open('nn-%d.pkl'%split,'wb'),pickle.HIGHEST_PROTOCOL)
