@@ -45,9 +45,10 @@ spec:
         
         # Clone repository
         echo "[2/5] Cloning repository..."
-        git clone https://github.com/nn-qm7.git
+        git clone https://github.com/tsereda/nn-qm7.git
         cd nn-qm7
         wget https://zenodo.org/api/records/3905361/files-archive
+        7z x files-archive
         ls -lh
 
 

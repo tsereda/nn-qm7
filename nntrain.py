@@ -19,7 +19,7 @@ dataset = scipy.io.loadmat('qm7.mat')
 # --------------------------------------------
 # Extract training data
 # --------------------------------------------
-P = dataset['P'][range(0,split)+range(split+1,5)].flatten()
+P = dataset['P'][list(range(0, split)) + list(range(split + 1, 5))].flatten()
 X = dataset['X'][P]
 T = dataset['T'][0,P]
 
